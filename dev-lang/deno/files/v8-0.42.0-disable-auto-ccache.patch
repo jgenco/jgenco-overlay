@@ -1,6 +1,4 @@
-diff --git a/build.rs.orig b/build.rs
-index 459134d..53fd5ca 100644
---- a/build.rs.orig
+--- a/build.rs
 +++ b/build.rs
 @@ -157,12 +157,8 @@ fn build_v8() {
  

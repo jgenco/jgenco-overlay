@@ -1,0 +1,13 @@
+--- a/v8/src/base/macros.h
++++ b/v8/src/base/macros.h
+@@ -667,6 +667,10 @@ static_assert(V8_ENABLE_SIMD128);
+ #define END_ALLOW_MISSING_DESIGNATED_FIELD_INITIALIZERS()
+ #endif  // defined(__clang__)
+ 
++#  ifndef __has_warning
++#    define __has_warning(...) 0
++#  endif
++
+ // Disable/enable -Wlifetime-safety warnings in code.
+ #if defined(__clang__) && defined(__has_warning) && \
+     __has_warning("-Wlifetime-safety")

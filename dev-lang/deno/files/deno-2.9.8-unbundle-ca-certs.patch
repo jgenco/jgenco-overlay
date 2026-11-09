@@ -1,0 +1,90 @@
+--- a/cli/lib/args.rs
++++ b/cli/lib/args.rs
+@@ -19,7 +19,6 @@ use deno_runtime::deno_tls::deno_native_certs::load_native_certs;
+ use deno_runtime::deno_tls::rustls;
+ use deno_runtime::deno_tls::rustls::RootCertStore;
+ use deno_runtime::deno_tls::rustls_pemfile;
+-use deno_runtime::deno_tls::webpki_roots;
+ use deno_semver::npm::NpmPackageReqReference;
+ use serde::Deserialize;
+ use serde::Serialize;
+@@ -104,9 +103,7 @@ impl CaData {
+ #[derive(Error, Debug, Clone, deno_error::JsError)]
+ #[class(generic)]
+ pub enum RootCertStoreLoadError {
+-  #[error(
+-    "Unknown certificate store \"{0}\" specified (allowed: \"system,mozilla\")"
+-  )]
++  #[error("Unknown certificate store \"{0}\" specified (allowed: \"system\")")]
+   UnknownStore(String),
+   #[error("Unable to add pem file to certificate store: {0}")]
+   FailedAddPemFile(String),
+@@ -144,14 +141,19 @@ pub fn get_root_cert_store(
+           .collect(),
+       )
+     })
+-    .unwrap_or_else(|| vec!["mozilla".to_string()]);
++    .unwrap_or_else(|| vec!["system".to_string()]);
+ 
+   for store in ca_stores.iter() {
+     match store.as_str() {
+-      "mozilla" => {
+-        root_cert_store.extend(webpki_roots::TLS_SERVER_ROOTS.to_vec());
+-      }
+-      "system" => {
++      "mozilla" | "system" => {
++        if store == "mozilla" {
++          log::info!(
++            "DENO_TLS_CA_STORE=mozilla is not supported"
++          );
++          if ca_stores.contains(&"system".to_string()) {
++            continue;
++          }
++        }
+         let roots = load_native_certs().map_err(|err| {
+           RootCertStoreLoadError::FailedNativeCerts(err.to_string())
+         })?;
+--- a/ext/tls/Cargo.toml
++++ b/ext/tls/Cargo.toml
+@@ -25,4 +25,4 @@ rustls-webpki.workspace = true
+ serde.workspace = true
+ thiserror.workspace = true
+ tokio.workspace = true
+-webpki-roots.workspace = true
++
+--- a/ext/tls/lib.rs
++++ b/ext/tls/lib.rs
+@@ -27,7 +27,6 @@ use rustls_pemfile::rsa_private_keys;
+ pub use rustls_tokio_stream::*;
+ use serde::Deserialize;
+ pub use webpki;
+-pub use webpki_roots;
+ 
+ mod keylog;
+ mod tls_key;
+@@ -262,9 +261,22 @@ pub struct BasicAuth {
+ }
+ 
+ pub fn create_default_root_cert_store() -> RootCertStore {
+-  let root_cert_store = rustls::RootCertStore {
+-    roots: webpki_roots::TLS_SERVER_ROOTS.to_vec(),
+-  };
++  let mut root_cert_store = RootCertStore::empty();
++  let r = deno_native_certs::load_native_certs();
++  match r {
++    Ok(roots) => {
++      for root in roots {
++        if let Err(err) = root_cert_store
++          .add(rustls::pki_types::CertificateDer::from(root.0.clone()))
++        {
++          log::error!("{}", err)
++        }
++      }
++    }
++    Err(err) => {
++      log::error!("{}", err)
++    }
++  }
+   debug_assert!(!root_cert_store.is_empty());
+   root_cert_store
+ }

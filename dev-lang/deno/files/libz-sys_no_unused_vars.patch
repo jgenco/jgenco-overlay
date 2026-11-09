@@ -1,0 +1,10 @@
+--- a/zng/cmake.rs
++++ b/zng/cmake.rs
+@@ -3,6 +3,7 @@ use std::env;
+ pub fn build_zlib_ng(target: &str, compat: bool) {
+     let mut cmake = cmake::Config::new("src/zlib-ng");
+     cmake
++        .configure_arg("--no-warn-unused-cli")
+         .define("BUILD_SHARED_LIBS", "OFF")
+         .define("ZLIB_COMPAT", if compat { "ON" } else { "OFF" })
+         .define("ZLIB_ENABLE_TESTS", "OFF")
