@@ -6,7 +6,7 @@ EAPI=8
 DESCRIPTION="Open-source scientific and technical publishing system built on Pandoc"
 HOMEPAGE="https://quarto.org/"
 
-QUARTO_CLI_VENDOR="${PN}-1.10.11"
+QUARTO_CLI_VENDOR="${PN}-1.11.9"
 ESBUILD_VER_ORIG="0.15.18"
 
 inherit shell-completion prefix
@@ -60,8 +60,8 @@ DEPEND="
 	dev-util/esbuild:${ESBUILD_DEP_SLOT}
 	dev-vcs/git
 	|| (
-		~dev-lang/deno-2.7.14
-		~dev-lang/deno-bin-2.7.14
+		~dev-lang/deno-2.9.8
+		~dev-lang/deno-bin-2.9.8
 	)
 	~net-libs/deno-dom-0.1.41
 	sys-apps/which
