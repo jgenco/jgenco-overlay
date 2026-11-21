@@ -1,0 +1,14 @@
+--- a/src/cpp/session/CMakeLists.txt
++++ b/src/cpp/session/CMakeLists.txt
+@@ -939,11 +939,6 @@ if(NOT RSTUDIO_SESSION_WIN32 AND NOT RSESSION_ALTERNATE_BUILD)
+                DESTINATION "${RSTUDIO_INSTALL_RESOURCES}/app"
+                USE_SOURCE_PERMISSIONS
+                ${COPILOT_EXCLUDES})
+-      else()
+-         install(DIRECTORY "${RSTUDIO_DEPENDENCIES_COPILOT_DIR}"
+-               DESTINATION "${RSTUDIO_INSTALL_BIN}"
+-               USE_SOURCE_PERMISSIONS
+-               ${COPILOT_EXCLUDES})
+       endif()
+    endif()
+ 

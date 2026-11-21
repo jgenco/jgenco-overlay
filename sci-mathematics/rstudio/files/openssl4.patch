@@ -1,0 +1,17 @@
+--- a/src/cpp/core/http/Ssl.cpp
++++ b/src/cpp/core/http/Ssl.cpp
+@@ -187,12 +187,9 @@ Error loadCertificate(const std::string& certStr, X509** pCert)
+ 
+ bool isSelfSigned(X509* pCert)
+ {
+-   // get the issuer and subject names
+-   X509_NAME* pIssuer = X509_get_issuer_name(pCert);
+-   X509_NAME* pSubject = X509_get_subject_name(pCert);
+-
+    // compare the issuer and subject names
+-   return X509_NAME_cmp(pIssuer, pSubject) == 0;
++   return X509_NAME_cmp(X509_get_issuer_name(pCert),
++                        X509_get_subject_name(pCert)) == 0;
+ }
+ 
+ bool isCertTrustedLocally(X509* pCert)
