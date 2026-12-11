@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+	<longdescription lang="en">
+	An extremely fast CSS parser, transformer, bundler, and minifier written in Rust.
+	</longdescription>
+	<upstream>
+		<bugs-to>https://github.com/parcel-bundler/lightningcss/issues</bugs-to>
+		<remote-id type="github">parcel-bundler/lightningcss</remote-id>
+	</upstream>
+</pkgmetadata>
