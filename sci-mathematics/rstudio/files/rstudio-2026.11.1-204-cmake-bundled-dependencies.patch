@@ -172,6 +172,15 @@
  
   
     # skip quarto if not enabled
+@@ -126,7 +122,7 @@ foreach(VAR RSTUDIO_DEPENDENCIES_DICTIONARIES_DIR
+ endforeach()
+ 
+ # Fail at configure time if rig was only partially installed.
+-if(RSTUDIO_ELECTRON AND NOT EXISTS "${RSTUDIO_DEPENDENCIES_RIG_DIR}/bin/rig${CMAKE_EXECUTABLE_SUFFIX}")
++if(false AND NOT EXISTS "${RSTUDIO_DEPENDENCIES_RIG_DIR}/bin/rig${CMAKE_EXECUTABLE_SUFFIX}")
+    message(FATAL_ERROR "rig executable not found (re-run install-dependencies script to install)")
+ endif()
+ 
 @@ -613,7 +609,7 @@ list(APPEND SESSION_LIBRARIES
     rstudio-r
     rstudio-session-workers
@@ -192,7 +201,7 @@
     unset(_RSTUDIO_INSTALLED_NODE_SRC)
  
     # install quarto (or pandoc if quarto disabled)
-@@ -857,16 +849,8 @@ if(NOT RSTUDIO_SESSION_WIN32 AND NOT RSESSION_ALTERNATE_BUILD)
+@@ -857,22 +849,14 @@ if(NOT RSTUDIO_SESSION_WIN32 AND NOT RSESSION_ALTERNATE_BUILD)
                 PATTERN ".gitignore"
                 EXCLUDE)
        else()
@@ -209,6 +218,13 @@
     endif()
  
     # Only the desktop installs R with rig (server installations are managed
+    # by administrators). Keep rig's distribution layout: Windows needs the
+    # adjacent shim and elevation helper, and Linux needs share/rig/cacert.pem.
+-   if(RSTUDIO_ELECTRON)
++   if(false)
+       install(DIRECTORY "${RSTUDIO_DEPENDENCIES_RIG_DIR}/"
+               DESTINATION "${RSTUDIO_INSTALL_BIN}/rig"
+               USE_SOURCE_PERMISSIONS
 --- a/src/cpp/shared_core/CMakeLists.txt
 +++ b/src/cpp/shared_core/CMakeLists.txt
 @@ -93,7 +93,6 @@ define_source_file_names(rstudio-shared-core)
