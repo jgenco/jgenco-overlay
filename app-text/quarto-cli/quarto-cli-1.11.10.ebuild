@@ -34,7 +34,7 @@ LICENSE+=" MIT" #deno_cache
 LICENSE+=" 0BSD Apache-2.0 BSD ISC MIT" #node_modules
 
 SLOT="0"
-KEYWORDS="~amd64"
+KEYWORDS="amd64"
 IUSE="system-pandoc"
 RESTRICT="mirror test"
 PATCHES="
@@ -60,8 +60,8 @@ DEPEND="
 	dev-util/esbuild:${ESBUILD_DEP_SLOT}
 	dev-vcs/git
 	|| (
-		~dev-lang/deno-2.9.8
-		~dev-lang/deno-bin-2.9.8
+		=dev-lang/deno-2.9*
+		=dev-lang/deno-bin-2.9*
 	)
 	~net-libs/deno-dom-0.1.41
 	sys-apps/which
